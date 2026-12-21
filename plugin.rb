@@ -43,8 +43,8 @@ after_initialize do
   if defined?(register_category_list_preloaded_category_custom_fields)
     register_category_list_preloaded_category_custom_fields("redirect_url")
   end
-  ::TopicList.preloaded_custom_fields << "lockdown_enabled"
-  ::TopicList.preloaded_custom_fields << "lockdown_allowed_groups"
+  register_preloaded_category_custom_fields("lockdown_enabled")
+  register_preloaded_category_custom_fields("lockdown_allowed_groups")
 
   add_to_serializer(
     :basic_category,

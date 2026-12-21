@@ -68,6 +68,20 @@ RSpec.describe "CategoryLockdown", type: :request do
       expect(response.code).to eq("200")
     end
 
+    it "marks the topic as locked down in topic lists" do
+      sign_in(user)
+      get "/latest.json"
+      topic_json = response.parsed_body["topic_list"]["topics"].find { |t| t["id"] == topic.id }
+      expect(topic_json["is_locked_down"]).to eq(true)
+    end
+
+    it "doesn't mark the topic as locked down in topic lists for group members" do
+      sign_in(allowed_user)
+      get "/latest.json"
+      topic_json = response.parsed_body["topic_list"]["topics"].find { |t| t["id"] == topic.id }
+      expect(topic_json["is_locked_down"]).to eq(false)
+    end
+
     context "with a redirect url" do
       before do
         category.custom_fields["redirect_url"] = "https://google.com"
